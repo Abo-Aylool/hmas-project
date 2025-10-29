@@ -1,0 +1,445 @@
+/* ===================================================================
+   1. إعدادات أساسية وتصميم HMAS الجديد
+   =================================================================== */
+body {
+    font-family: 'Tajawal', sans-serif;
+    margin: 0;
+    background-color: #101118; /* لون الخلفية الداكن من صورة الشعار */
+    color: #e0e0e0;
+}
+
+body.hmas-theme {
+    overflow: hidden; /* لمنع ظهور شرائط التمرير أثناء التحميل */
+}
+
+/* تأثير التدرج اللوني المتحرك في الخلفية */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: radial-gradient(circle at 70% 30%, rgba(80, 60, 200, 0.15), transparent 40%),
+                radial-gradient(circle at 30% 70%, rgba(180, 40, 150, 0.15), transparent 40%);
+    animation: background-pan 20s linear infinite;
+    z-index: -1;
+}
+
+@keyframes background-pan {
+    0% { background-position: 0% 0%; }
+    50% { background-position: 100% 100%; }
+    100% { background-position: 0% 0%; }
+}
+
+/* ===================================================================
+   2. الرسالة الترحيبية المتحركة (index.html)
+   =================================================================== */
+.popup-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(16, 17, 24, 0.8);
+    backdrop-filter: blur(10px);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 1000;
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.5s, visibility 0.5s;
+}
+.popup-overlay.active { opacity: 1; visibility: visible; }
+.popup-content {
+    width: 90%; max-width: 650px;
+    max-height: 90vh;
+    display: flex; flex-direction: column;
+    padding: 20px;
+    text-align: center;
+}
+.popup-header { margin-bottom: 20px; }
+.hmas-logo { width: 150px; margin-bottom: 10px; }
+.popup-header h1 { margin: 0; font-size: 1.8em; color: #fff; }
+.popup-header p { margin: 5px 0 0; color: #aaa; }
+.scrollable-content { overflow-y: auto; text-align: right; padding: 0 15px; }
+.features-list { list-style: none; padding: 0; margin: 20px 0; }
+.features-list li {
+    padding: 12px;
+    margin-bottom: 10px;
+    border-right: 3px solid #e91e63;
+    background: rgba(0,0,0,0.2);
+    border-radius: 8px;
+}
+.features-list li span { font-weight: 700; color: #fff; }
+.popup-content button { margin-top: 20px; width: 100%; }
+
+/* حركة ظهور النصوص */
+@keyframes slide-up-fade-in {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animated-text {
+    animation: slide-up-fade-in 0.8s ease-out forwards;
+    opacity: 0; /* يبدأ مخفيًا */
+}
+
+/* ===================================================================
+   3. واجهة تسجيل الدخول (index.html)
+   =================================================================== */
+.auth-container {
+    display: none; /* يبدأ مخفيًا */
+    justify-content: center; align-items: center;
+    min-height: 100vh; width: 100%;
+    animation: fade-in 0.8s ease-in forwards;
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.auth-card {
+    width: 90%; max-width: 400px;
+    padding: 30px;
+    background: rgba(30, 32, 47, 0.8);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+.hmas-logo-small { width: 120px; margin-bottom: 20px; }
+.form-wrapper { display: none; }
+.form-wrapper.active { display: block; }
+.auth-card h2 { margin: 0 0 25px 0; font-weight: 500; color: #fff; }
+.styled-input {
+    width: 100%; padding: 14px; margin-bottom: 15px;
+    background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px; color: #fff; font-size: 16px;
+    box-sizing: border-box; text-align: right; transition: border-color 0.3s;
+}
+.styled-input:focus { outline: none; border-color: #e91e63; }
+.action-button {
+    width: 100%; padding: 12px; background: #e91e63;
+    border: none; border-radius: 12px; color: white;
+    font-weight: 700; cursor: pointer; transition: filter 0.2s;
+    text-decoration: none;
+}
+.action-button:hover { filter: brightness(1.2); }
+.error-message { color: #ff7675; margin-top: 15px; font-size: 14px; min-height: 20px; }
+.toggle-form { margin-top: 20px; font-size: 14px; }
+.toggle-form a { color: #ff80ab; text-decoration: none; font-weight: 700; }
+/* ===================================================================
+   4. الصفحة الرئيسية (home.html)
+   =================================================================== */
+.main-container {
+    padding: 20px;
+    padding-top: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.ad-banner {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    background: #1a1c2a;
+    text-align: center;
+    padding: 10px;
+    z-index: 999;
+    min-height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.dark-card {
+    background-color: #1a1c2a;
+    border-radius: 15px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dark-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.top-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.top-grid .dark-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.top-grid .dark-card p {
+    color: #aaa;
+}
+
+.top-grid .action-button {
+    margin-top: auto;
+}
+
+.section-title {
+    margin-bottom: 20px;
+}
+
+.sections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.section-card {
+    cursor: pointer;
+}
+
+.section-card h3 {
+    margin-top: 0;
+}
+
+.file-list {
+    margin-top: 20px;
+}
+
+.file-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.download-btn {
+    background: #03a9f4;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background 0.3s;
+}
+
+.download-btn:hover {
+    background: #0288d1;
+}
+
+/* ===================================================================
+   4.1 تصميم هيدر الصفحة الرئيسية (home.html) - جديد
+   =================================================================== */
+.hmas-main-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 40px 0;
+}
+
+.hmas-logo-3d {
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 800; /* استخدام أثقل وزن للخط */
+    font-size: 4.5rem; /* حجم كبير وبارز */
+    color: #d5d5d5;
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    /* تأثير النص المعدني ثلاثي الأبعاد */
+    text-shadow: 
+        1px 1px 1px #101118,
+        2px 2px 1px #101118,
+        3px 3px 1px #101118,
+        4px 4px 1px #101118,
+        0 0 10px rgba(255, 255, 255, 0.2);
+    -webkit-text-stroke: 1px rgba(0, 0, 0, 0.5); /* تحديد خفيف للحروف */
+}
+
+.hmas-char {
+    display: inline-block;
+    /* تدرج لوني خفيف لإعطاء لمسة معدنية */
+    background: linear-gradient(180deg, #ffffff, #c0c0c0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+    z-index: 2;
+}
+
+/* التوهج اللوني خلف الشعار */
+.swoosh {
+    position: absolute;
+    width: 120%;
+    height: 80%;
+    top: 10%;
+    left: -10%;
+    z-index: 1;
+    /* التدرج اللوني المزدوج */
+    background: 
+        radial-gradient(ellipse at 50% 100%, #503cc8, transparent 60%),
+        radial-gradient(ellipse at 50% 100%, #b42896, transparent 60%);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    filter: blur(15px); /* تمويه الحواف */
+    opacity: 0.6;
+    transform: perspective(200px) rotateX(50deg) scaleY(0.5); /* إعطاء شكل القوس */
+    animation: swoosh-glow 5s infinite alternate;
+}
+
+@keyframes swoosh-glow {
+    from { opacity: 0.5; filter: blur(15px); }
+    to { opacity: 0.8; filter: blur(25px); }
+}
+
+.hmas-main-header p {
+    font-size: 1.2em;
+    color: #ccc;
+    margin-top: 10px;
+}
+/* ===================================================================
+   5. صفحة المساعد الذكي (ai.html)
+   =================================================================== */
+.ai-page-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.chat-container {
+    width: 100%;
+    max-width: 500px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-header {
+    padding: 15px 20px;
+    text-align: right;
+    flex-shrink: 0;
+    background-color: #1a1c2a;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.chat-header h3 {
+    margin: 0 0 5px 0;
+}
+
+.chat-header p {
+    margin: 0;
+    opacity: 0.6;
+    font-size: 0.9em;
+}
+
+.chat-box {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 10px;
+    margin: 15px 0;
+}
+
+.chat-message {
+    display: flex;
+    margin-bottom: 20px;
+    max-width: 85%;
+}
+
+.chat-message .message-content {
+    padding: 12px 15px;
+    border-radius: 18px;
+    line-height: 1.6;
+}
+
+.user-message {
+    margin-left: auto;
+}
+
+.user-message .message-content {
+    background: #e91e63;
+    border-bottom-right-radius: 0;
+}
+
+.ai-message {
+    margin-right: auto;
+}
+
+.ai-message .message-content {
+    background: #2a2d3e;
+    border-bottom-left-radius: 0;
+}
+
+.chat-input-container {
+    flex-shrink: 0;
+    padding: 10px;
+    background-color: #1a1c2a;
+    border-radius: 15px;
+}
+
+.chat-input-area {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.chat-input {
+    width: 100%;
+    padding: 14px;
+    background: #101118;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 16px;
+    box-sizing: border-box;
+    text-align: right;
+}
+
+.chat-input:focus {
+    outline: none;
+    border-color: #e91e63;
+}
+
+.chat-input-area .action-button {
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    flex-shrink: 0;
+    border-radius: 12px;
+}
+
+.back-button {
+    width: 100%;
+    box-sizing: border-box;
+    display: block;
+}
+
+/* ===================================================================
+   6. أدوات عامة
+   =================================================================== */
+.footer {
+    position: fixed;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 14px;
+    z-index: -1;
+}
+
+#next-button:disabled {
+    background: #555;
+    cursor: not-allowed;
+}
+
+#next-button:disabled:hover {
+    filter: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    .top-grid {
+        grid-template-columns: 1fr;
+    }
+    .hmas-logo-3d {
+        font-size: 3rem;
+    }
+}

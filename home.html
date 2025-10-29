@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة HMAS الرئيسية</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="dark-theme">
+
+    <!-- ======== رسالة الإشعار المنبثقة ======== -->
+    <!-- لإظهار الرسالة، أزل الكلاس 'hidden' من السطر التالي -->
+    <div id="notification-popup" class="popup-overlay hidden">
+        <div class="popup-content dark-card">
+            <h3><i class="fas fa-bell"></i> إشعار جديد!</h3>
+            <!-- عدّل النص هنا لإعلام الطلاب بالملف الجديد -->
+            <p id="notification-text">
+                تمت إضافة ملف جديد في قسم C++: "شرح المؤشرات (Pointers)".
+            </p>
+            <button id="close-notification" class="action-button">حسنًا</button>
+        </div>
+    </div>
+
+    <div class="ad-banner"><p>مساحة إعلانية</p></div>
+
+    <div class="main-container">
+        <header class="main-header">
+            <h1>بوابة HMAS التعليمية</h1>
+            <p id="welcome-user">مرحباً بك!</p>
+        </header>
+
+        <div class="top-grid">
+            <div class="dark-card">
+                <h2><i class="fas fa-newspaper"></i> أخبار هامة</h2>
+                <p>سيتم إجراء اختبار مفاجئ في مادة الرياضيات يوم الخميس القادم. يرجى الاستعداد جيدًا.</p>
+            </div>
+            <div class="dark-card">
+                <h2><i class="fas fa-robot"></i> المساعد الذكي</h2>
+                <p>لديك سؤال؟ تحدث مع مساعد HMAS واحصل على إجابات فورية.</p>
+                <a href="ai.html" class="action-button">اذهب إلى HMAS AI</a>
+            </div>
+        </div>
+
+        <h2 class="section-title"><i class="fas fa-folder-open"></i> أقسام المواد</h2>
+        <div class="sections-grid">
+            <div class="dark-card section-card" data-section="cpp">
+                <h3><i class="fas fa-code"></i> لغة C++</h3>
+                <div class="file-list hidden">
+                    <div class="file-item"><span>شرح أساسيات C++</span><a href="#" class="download-btn">تحميل</a></div>
+                    <div class="file-item"><span>التعامل مع المصفوفات</span><a href="#" class="download-btn">تحميل</a></div>
+                </div>
+            </div>
+            <div class="dark-card section-card" data-section="arabic">
+                <h3><i class="fas fa-book"></i> اللغة العربية</h3>
+                <div class="file-list hidden">
+                    <div class="file-item"><span>ملخص قواعد النحو</span><a href="#" class="download-btn">تحميل</a></div>
+                </div>
+            </div>
+            <div class="dark-card section-card"><h3><i class="fas fa-language"></i> اللغة الإنجليزية</h3></div>
+            <div class="dark-card section-card"><h3><i class="fas fa-calculator"></i> الرياضيات</h3></div>
+            <div class="dark-card section-card"><h3><i class="fas fa-laptop-code"></i> مهارات الحاسوب</h3></div>
+            <div class="dark-card section-card"><h3><i class="fas fa-mosque"></i> الثقافة الإسلامية</h3></div>
+        </div>
+    </div>
+
+    <footer class="footer"><p>المطور: ENG.Hameed Alsamei21@</p></footer>
+    
+    <script src="home-script.js"></script>
+</body>
+</html>

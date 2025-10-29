@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة HMAS التعليمية</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="hmas-theme">
+
+    <!-- ======== الرسالة الترحيبية التفصيلية (بتصميم وحركة جديدة) ======== -->
+    <div id="welcome-popup" class="popup-overlay">
+        <div class="popup-content">
+            <header class="popup-header">
+                <img src="https://i.imgur.com/wE5gO5h.png" alt="HMAS Logo" class="hmas-logo">
+                <h1 id="popup-title"></h1> <!-- العنوان سيتم كتابته هنا -->
+            </header>
+            
+            <div id="popup-body" class="scrollable-content">
+                <!-- محتوى الرسالة سيتم كتابته هنا بواسطة JavaScript -->
+            </div>
+            <button id="next-button" class="action-button" disabled>أوافق وأكمل (15)</button>
+        </div>
+    </div>
+    
+    <!-- حاوية نماذج الدخول وإنشاء الحساب (مخفية في البداية) -->
+    <div class="auth-container">
+        <div class="auth-card">
+            <img src="https://i.imgur.com/wE5gO5h.png" alt="HMAS Logo" class="hmas-logo-small">
+            
+            <!-- نموذج تسجيل الدخول -->
+            <div id="login-form-container" class="form-wrapper active">
+                <h2>تسجيل الدخول</h2>
+                <form id="login-form">
+                    <input type="text" id="login-username" class="styled-input" placeholder="اسم المستخدم" required>
+                    <input type="password" id="login-password" class="styled-input" placeholder="كلمة المرور" required>
+                    <button type="submit" class="action-button">دخول</button>
+                    <p id="login-error" class="error-message"></p>
+                </form>
+                <p class="toggle-form">ليس لديك حساب؟ <a href="#" id="show-register">أنشئ حسابًا الآن</a></p>
+            </div>
+            <!-- نموذج إنشاء حساب -->
+            <div id="register-form-container" class="form-wrapper">
+                <h2>إنشاء حساب جديد</h2>
+                <form id="register-form">
+                    <input type="text" id="register-username" class="styled-input" placeholder="اختر اسم مستخدم" required>
+                    <input type="password" id="register-password" class="styled-input" placeholder="اختر كلمة مرور" required>
+                    <button type="submit" class="action-button">إنشاء حساب</button>
+                    <p id="register-error" class="error-message"></p>
+                </form>
+                <p class="toggle-form">لديك حساب بالفعل؟ <a href="#" id="show-login">سجل الدخول</a></p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>المطور: ENG.Hameed Alsamei21@</p>
+    </footer>
+
+    <script src="auth.js"></script>
+</body>
+</html>
